@@ -7,7 +7,7 @@
 
   var KEY = "classical-log-v1";
   // 시드 버전. 올릴 때마다 기존 브라우저에도 1회 '병합'이 실행된다(사용자 기록은 보존).
-  var SEEDED = "classical-log-seeded-v25";
+  var SEEDED = "classical-log-seeded-v26";
 
   var TYPE_LABEL = {
     orchestra: "관현악", opera: "오페라", ballet: "발레",
@@ -15,10 +15,11 @@
   };
 
   // 예매 취소된 공연 — 시드 버전이 오르면 기존 브라우저에서도 1회 제거된다(사용자가 손댄 항목은 보존).
-  var SEED_REMOVE = ["verdi-opera-gala-2026", "spo-mozart-requiem-2026", "kbso-832-2026", "stage-verdi-don-carlos", "bbc-philharmonic-2026", "spo-ode-to-joy-2026"];
+  var SEED_REMOVE = ["verdi-opera-gala-2026", "spo-mozart-requiem-2026", "kbso-832-2026", "stage-verdi-don-carlos", "bbc-philharmonic-2026", "spo-ode-to-joy-2026", "stage-tchaikovsky-nutcracker"];
   // 취소 공연의 시드 원문 메모 — 메모가 이 원문 그대로면 사용자가 손대지 않은 것으로 본다
   var REMOVED_SEED_NOTES = {
-    "kbso-832-2026": "바버 현을 위한 아다지오 · 슈만 첼로 협주곡 Op.129 · 림스키-코르사코프 셰에라자데"
+    "kbso-832-2026": "바버 현을 위한 아다지오 · 슈만 첼로 협주곡 Op.129 · 림스키-코르사코프 셰에라자데",
+    "stage-tchaikovsky-nutcracker": "유리 그리고로비치 안무 · 필립 엘리스 지휘 · 국립심포니오케스트라"
   };
 
   // 사용자 실제 예매 내역 (예술의전당·세종문화회관) — 최초 1회만 주입. 관람 지난 공연은 attended.
@@ -46,9 +47,6 @@
     { date:"2026-11-13", time:"19:30", venue:"예술의전당 오페라극장", type:"ballet",
       work:"카멜리아 레이디", slug:"stage-chopin-lady-of-the-camellias",
       composer:"Chopin", performer:"국립발레단 제212회 정기공연 · 한나래/곽동현(코조카루 부상으로 변경)", rating:0, note:"존 노이마이어 안무 · 쇼팽 음악 · 원작 뒤마 피스 『춘희』", status:"attended" },
-    { date:"2026-12-20", time:"18:30", venue:"예술의전당 오페라극장", type:"ballet",
-      work:"호두까기인형", slug:"stage-tchaikovsky-nutcracker",
-      composer:"Tchaikovsky", performer:"국립발레단 · 박슬기/허서명", rating:0, note:"유리 그리고로비치 안무 · 필립 엘리스 지휘 · 국립심포니오케스트라", status:"planned" },
     { date:"2027-01-14", time:"19:30", venue:"롯데콘서트홀", type:"orchestra",
       work:"서울시향 · 라흐마니노프 피아노 협주곡 3번 · 베토벤 교향곡 3번 '영웅'", slug:"spo-eroica-2027",
       composer:"Beethoven", performer:"서울시립교향악단 · 얍 판 츠베덴 · 피아노 박재홍", rating:0,
