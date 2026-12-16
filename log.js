@@ -7,7 +7,7 @@
 
   var KEY = "classical-log-v1";
   // 시드 버전. 올릴 때마다 기존 브라우저에도 1회 '병합'이 실행된다(사용자 기록은 보존).
-  var SEEDED = "classical-log-seeded-v24";
+  var SEEDED = "classical-log-seeded-v25";
 
   var TYPE_LABEL = {
     orchestra: "관현악", opera: "오페라", ballet: "발레",
@@ -49,6 +49,14 @@
     { date:"2026-12-20", time:"18:30", venue:"예술의전당 오페라극장", type:"ballet",
       work:"호두까기인형", slug:"stage-tchaikovsky-nutcracker",
       composer:"Tchaikovsky", performer:"국립발레단 · 박슬기/허서명", rating:0, note:"유리 그리고로비치 안무 · 필립 엘리스 지휘 · 국립심포니오케스트라", status:"planned" },
+    { date:"2027-01-14", time:"19:30", venue:"롯데콘서트홀", type:"orchestra",
+      work:"서울시향 · 라흐마니노프 피아노 협주곡 3번 · 베토벤 교향곡 3번 '영웅'", slug:"spo-eroica-2027",
+      composer:"Beethoven", performer:"서울시립교향악단 · 얍 판 츠베덴 · 피아노 박재홍", rating:0,
+      note:"2027 서울시향 전체 패키지 · 1층 A구역 12열 11번", status:"planned" },
+    { date:"2027-01-15", time:"19:30", venue:"예술의전당 콘서트홀", type:"orchestra",
+      work:"KBS교향악단 834회 · 코리올란 서곡 · 브루흐 바이올린 협주곡 1번 · 말러 교향곡 1번", slug:"kbso-834-2027",
+      composer:"Mahler", performer:"KBS교향악단 · 정명훈 · 바이올린 정경화", rating:0,
+      note:"1층 B블록 11열 10번 · 같은 날 고등친구 모임과 겹쳐 양도 예정(모임 연기 시 관람)", status:"planned" },
     { date:"2026-09-12", time:"17:00", venue:"예술의전당 콘서트홀", type:"opera",
       work:"2026 예술의전당 회원음악회 — 비제 《카르멘》 하이라이트", slug:"sac-members-concert-2026",
       composer:"Bizet", performer:"데이비드 이 지휘 · 경기필 · 백재은/박성규/김종표/홍주영", rating:0, note:"오페라 카르멘 1~4막 하이라이트(콘서트 오페라)", status:"attended" },
@@ -255,7 +263,8 @@
   function linkFor(entry) {
     var concertSlugs = { "beethoven-symphony-no9-op125": 1, "beethoven-symphony-no7-op92": 1, "sumi-jo-continuum-2026": 1,
       "metz-grand-est-2026": 1, "spo-ode-to-joy-2026": 1, "son-yeoleum-recital-2026": 1, "sac-members-concert-2026": 1, "kbso-829-2026": 1,
-      "kbso-832-2026": 1, "bbc-philharmonic-2026": 1, "kbso-mahler4-2026": 1, "spo-mozart-requiem-2026": 1 };
+      "kbso-832-2026": 1, "bbc-philharmonic-2026": 1, "kbso-mahler4-2026": 1, "spo-mozart-requiem-2026": 1,
+      "spo-eroica-2027": 1, "kbso-834-2027": 1 };
     var page = entry.slug.indexOf("stage-") === 0 ? "opera.html"
              : (concertSlugs[entry.slug] ? "concert.html" : "listen.html");
     return page + "#" + entry.slug;
